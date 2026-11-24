@@ -1,0 +1,68 @@
+.formSection {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: white;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field input {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.addresses {
+  margin: 1.5rem 0;
+  padding: 1rem;
+}
+
+.addressRow {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #d1d5db;
+  margin-bottom: 1rem;
+}
+
+.error {
+  color: #b91c1c;
+  margin: 0.25rem 0 0;
+}
+
+.help {
+  color: #4b5563;
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.success {
+  color: #166534;
+  font-weight: 700;
+}
+
+.actions {
+  margin-top: 1rem;
+}
+
+.actions button,
+.secondaryButton {
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+}
+
+.actions button:disabled,
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.review {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid #1e3a8a;
+  background: #f8fafc;
+}

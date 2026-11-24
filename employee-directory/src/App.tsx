@@ -7,11 +7,15 @@ import { SearchBar } from './shared/components/SearchBar';
 import { DepartmentFilter } from './features/employees/components/DepartmentFilter';
 import { EmptyState } from './shared/components/EmptyState';
 import type { Employee } from './features/employees/types/employee';
+import { useReducer, type Dispatch } from 'react';
+import { favReducer, type FavAction } from './features/employees/reducer/favReducer';
+import { ProfileForm } from './features/employees/components/forms/BasicFrom';
 type Status = 'loading' | 'error' | 'ready';
 const status: Status = 'ready';
 function App() {
   const [query, setQuery] = useState('');
   const [dept, setDept] = useState('All');
+  const [favs, dispatch] = useReducer(favReducer, []);
 
   // calculate the filtered list (no extra state needed)
   const text = query.trim().toLowerCase();
@@ -27,13 +31,24 @@ function App() {
       <main className="container">
         <SearchBar value={query} onChange={setQuery} />
         <DepartmentFilter value={dept} onChange={setDept} />
-        <EmployeeSection status={status} list={visible} />
+        <EmployeeSection status={status} list={visible} favs={favs} dispatch={dispatch} />
+        <ProfileForm></ProfileForm>
       </main>
     </>
   );
 }
 
-function EmployeeSection({ status, list }: { status: Status; list: Employee[] }) {
+function EmployeeSection({
+  status,
+  list,
+  favs,
+  dispatch,
+}: {
+  status: Status;
+  list: Employee[];
+  favs: string[];
+  dispatch: Dispatch<FavAction>;
+}) {
   if (status === 'loading') return <p role="status">Loading…</p>;
   if (status === 'error') return <p role="alert">Something went wrong.</p>;
   if (list.length === 0) return <EmptyState message="No employees match your search"></EmptyState>;
@@ -42,7 +57,12 @@ function EmployeeSection({ status, list }: { status: Status; list: Employee[] })
       <ul className="grid">
         {list.map((emp) => (
           <li key={emp.id}>
-            <EmployeeCard employee={emp} showEmail={emp.isActive} />
+            <EmployeeCard
+              employee={emp}
+              showEmail={emp.isActive}
+              isFav={favs.includes(emp.id)}
+              onToggleFav={() => dispatch({ type: 'toggle', id: emp.id })}
+            />
           </li>
         ))}
       </ul>

@@ -6,9 +6,16 @@ import { Dialog } from '../../../shared/components/Dialog';
 type EmployeeCardProps = {
   employee: Employee;
   showEmail?: boolean;
+  isFav: boolean;
+  onToggleFav: () => void;
 };
 
-export function EmployeeCard({ employee, showEmail = true }: EmployeeCardProps) {
+export function EmployeeCard({
+  employee,
+  showEmail = true,
+  isFav,
+  onToggleFav,
+}: EmployeeCardProps) {
   // inside EmployeeCard, before return:
   const [open, setOpen] = useState(false);
   return (
@@ -24,6 +31,9 @@ export function EmployeeCard({ employee, showEmail = true }: EmployeeCardProps) 
       </p>
       <button type="button" onClick={() => setOpen(true)}>
         View details
+      </button>
+      <button type="button" aria-pressed={isFav} onClick={onToggleFav}>
+        {isFav ? '★ Favourite' : '☆ Add favourite'}
       </button>
 
       <Dialog open={open} title={employee.name} onClose={() => setOpen(false)}>
