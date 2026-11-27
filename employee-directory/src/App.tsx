@@ -10,15 +10,18 @@ import type { Employee } from './features/employees/types/employee';
 import { useReducer, type Dispatch } from 'react';
 import { favReducer, type FavAction } from './features/employees/reducer/favReducer';
 import { ProfileForm } from './features/employees/components/forms/BasicFrom';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { useDebouncedValue } from './hooks/useDebouncedValue';
 type Status = 'loading' | 'error' | 'ready';
-const status: Status = 'ready';
+const status: Status = 'ready';  
 function App() {
   const [query, setQuery] = useState('');
   const [dept, setDept] = useState('All');
   const [favs, dispatch] = useReducer(favReducer, []);
-
+  const isOnline = useOnlineStatus();
+  const debouncedQuery = useDebouncedValue(query, 300);
   // calculate the filtered list (no extra state needed)
-  const text = query.trim().toLowerCase();
+  const text = debouncedQuery.trim().toLowerCase();
   const visible = employees.filter((e) => {
     const deptOk = dept === 'All' || e.department === dept;
     const textOk = e.name.toLowerCase().includes(text) || e.location.toLowerCase().includes(text);
@@ -32,7 +35,10 @@ function App() {
         <SearchBar value={query} onChange={setQuery} />
         <DepartmentFilter value={dept} onChange={setDept} />
         <EmployeeSection status={status} list={visible} favs={favs} dispatch={dispatch} />
-        <ProfileForm></ProfileForm>
+        {/* <ProfileForm></ProfileForm> */}
+         <h2>
+      {isOnline ? 'You are online' : 'You are offline'}
+    </h2>
       </main>
     </>
   );
