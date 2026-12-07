@@ -8,9 +8,9 @@ function UserDetails() {
   const location = useLocation();
 
   useEffect(() => {
-    console.log('Location changed:', location);
-    const userName = location.state?.userName;
-    console.log('username ',userName);
+   
+   
+   
     
   }, [location]);
 

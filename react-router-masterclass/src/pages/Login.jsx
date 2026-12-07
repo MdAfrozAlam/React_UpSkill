@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate,Navigate } from 'react-router';
 
-import { useAuth } from '../context/AuthContext';
+
+import { useAuth } from '../context/useAuth';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -31,7 +32,7 @@ function Login() {
 
   if (isAuthenticated) {
     return (
-      <p>You are already logged in.</p>
+      <Navigate to="/dashboard" replace />
     );
   }
 
