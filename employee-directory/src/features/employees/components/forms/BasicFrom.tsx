@@ -38,8 +38,6 @@ const emptyProfile: ProfileFormData = {
   addresses: [{ city: '', state: '', pinCode: '' }],
 };
 
-
-
 export function ProfileForm() {
   const {
     register,
@@ -61,8 +59,6 @@ export function ProfileForm() {
   const submittedProfile = useWatch({ control });
 
   const onSubmit = async (data: ProfileFormData) => {
-   
-
     if (data.mobile.endsWith('0000')) {
       setError('mobile', {
         type: 'server',

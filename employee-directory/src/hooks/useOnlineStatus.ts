@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-function subscribe(callback) {
+function subscribe(callback: () => void) {
   window.addEventListener('online', callback);
   window.addEventListener('offline', callback);
 
@@ -19,9 +19,5 @@ function getServerSnapshot() {
 }
 
 export function useOnlineStatus() {
-  return useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

@@ -9,11 +9,13 @@ import { EmptyState } from './shared/components/EmptyState';
 import type { Employee } from './features/employees/types/employee';
 import { useReducer, type Dispatch } from 'react';
 import { favReducer, type FavAction } from './features/employees/reducer/favReducer';
-import { ProfileForm } from './features/employees/components/forms/BasicFrom';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
-import { useDebouncedValue } from './hooks/useDebouncedValue';
+import  { useDebouncedValue } from './hooks/useDebouncedValue';
+import { AppLayout } from './features/employees/components/AppLayout';
+import { Route, Routes } from 'react-router-dom';
+import { Dashboard } from './features/pages/Dashboard';
 type Status = 'loading' | 'error' | 'ready';
-const status: Status = 'ready';  
+const status: Status = 'ready';
 function App() {
   const [query, setQuery] = useState('');
   const [dept, setDept] = useState('All');
@@ -28,19 +30,28 @@ function App() {
     return deptOk && textOk;
   });
   return (
-    <>
-      <AppHeader />
+    
+     <>
 
       <main className="container">
         <SearchBar value={query} onChange={setQuery} />
         <DepartmentFilter value={dept} onChange={setDept} />
         <EmployeeSection status={status} list={visible} favs={favs} dispatch={dispatch} />
         {/* <ProfileForm></ProfileForm> */}
-         <h2>
-      {isOnline ? 'You are online' : 'You are offline'}
-    </h2>
+        <h2>{isOnline ? 'You are online' : 'You are offline'}</h2>
       </main>
-    </>
+
+      {/* <Routes>
+          <Route path="/dashboard" element={<AppLayout/>}>
+            <Route  index element={<Dashboard/>} />
+            <Route  path='employee' element={<App/>} ></Route>
+
+           
+
+          </Route>
+      </Routes> */}
+
+   </>
   );
 }
 

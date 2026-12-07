@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Returns the latest value after it has stayed unchanged for `delay` ms.
- * @template T
- * @param {T} value
- * @param {number} [delay=500]
- * @returns {T}
- */
-export function useDebouncedValue(value, delay = 500) {
+export function useDebouncedValue(value: string, delay = 500) {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {

@@ -1,5 +1,3 @@
-
-
 export type FavAction = { type: 'toggle'; id: string } | { type: 'clear' };
 
 export function favReducer(state: string[], action: FavAction): string[] {
@@ -7,9 +5,8 @@ export function favReducer(state: string[], action: FavAction): string[] {
     case 'toggle':
       return state.includes(action.id)
         ? state.filter((x) => x !== action.id) // remove it
-        : [...state, action.id];               // add it (new array!)
+        : [...state, action.id]; // add it (new array!)
     case 'clear':
       return [];
   }
 }
-
